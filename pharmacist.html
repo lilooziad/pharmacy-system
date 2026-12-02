@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pharmacy's Interface</title>
+  <link rel="stylesheet" href="pharmacist.css">
+</head>
+<body>
+
+  <!-- Change "dept-out" to "dept-in" on the next line to show the Inpatient Department version -->
+  <div class="page dept-out">
+
+    <header class="page-header">
+      <h1>Pharmacy's Interface</h1>
+      <button class="logout-btn" type="button" onclick="location.href='login.html'">Log out</button>
+    </header>
+
+    <main class="page-main">
+      <section class="card">
+        <div class="section-title">Prescription Details</div>
+        <div class="search-row">
+          <input id="patient-id" type="text" placeholder="Search Patient ID...">
+          <button class="btn" type="button">Search</button>
+        </div>
+
+        <dl class="info-grid">
+          <div class="info">
+            <dt>Patient ID</dt>
+            <dd>
+              <span class="only-out">12345</span>
+              <span class="only-in">67890</span>
+            </dd>
+          </div>
+          <div class="info">
+            <dt>Patient</dt>
+            <dd>
+              <span class="only-out">John Doe</span>
+              <span class="only-in">Sara Ahmed</span>
+            </dd>
+          </div>
+          <div class="info">
+            <dt>Doctor</dt>
+            <dd>Dr. Smith</dd>
+          </div>
+          <div class="info">
+            <dt>Date</dt>
+            <dd>2026-11-07</dd>
+          </div>
+
+          <div class="info">
+            <dt>Patient Type</dt>
+            <dd>
+              <span class="badge badge-out only-out">Outpatient</span>
+              <span class="badge badge-in only-in">Inpatient</span>
+            </dd>
+          </div>
+          <div class="info">
+            <dt>Status</dt>
+            <dd><span class="badge badge-pending">Pending</span></dd>
+          </div>
+          <div class="info only-in">
+            <dt>Ward / Department</dt>
+            <dd>Internal Medicine</dd>
+          </div>
+          <div class="info only-in">
+            <dt>Room Number</dt>
+            <dd>204</dd>
+          </div>
+        </dl>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Drug</th>
+                <th>Qty</th>
+                <th>Stock</th>
+                <th>Expiry</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Amoxicillin</td>
+                <td>14</td>
+                <td><span class="stock low"><span class="dot">!</span>98</span></td>
+                <td>01/2027</td>
+                <td>
+                  <button class="btn btn-sm only-out" type="button">Dispense to Patient</button>
+                  <button class="btn btn-sm only-in" type="button">Dispense to Ward</button>
+                </td>
+              </tr>
+              <tr>
+                <td>Paracetamol</td>
+                <td>21</td>
+                <td><span class="stock good"><span class="dot">&#10003;</span>350</span></td>
+                <td>12/2027</td>
+                <td>
+                  <button class="btn btn-sm only-out" type="button">Dispense to Patient</button>
+                  <button class="btn btn-sm only-in" type="button">Dispense to Ward</button>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="alert">
+          <span class="icon">!</span>
+          <span>1 drug nearing expiry</span>
+          <span class="sep">|</span>
+          <span>Low stock: 1 item</span>
+        </div>
+
+        <div class="card-footer">
+          <button class="btn" type="button" disabled>Complete Prescription</button>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+body {
+  margin: 0;
+}
+.page {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #F3F6FB;
+  color: #1B2430;
+}
+.page-header {
+  min-height: 56px;
+  background: #1d6ff2;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 32px;
+}
+.page-header h1 {
+  margin: 0;
+  font-size: 20px;
+}
+.logout-btn {
+  min-height: 36px;
+  padding: 0 16px;
+  border: 1.5px solid #fff;
+  border-radius: 8px;
+  background: transparent;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.logout-btn:hover { background: rgba(255, 255, 255, .18); }
+.logout-btn:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 2px;
+}
+.page-main {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 40px 24px;
+}
+.section-title {
+font-size: 20px;
+margin: 20px 0 10px;
+font-weight: bold;
+color: #1d6ff2;
+}
+.search-row {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+.search-row input {
+  flex: 0 1 420px;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: 1.5px solid #5B6675;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 15px;
+}
+.search-row input:focus,
+.btn:focus-visible {
+  outline: 3px solid #1450C8;
+  outline-offset: 2px;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  min-height: 44px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 8px;
+  background: #1d6ff2;
+  color: #fff;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn:hover { background: #1454b8; }
+.btn-sm {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: 13px;
+}
+.btn:disabled {
+  background: #E4E7EC;
+  color: #5B6675;
+  cursor: not-allowed;
+}
+.card {
+  width: 100%;
+  max-width: 1000px;
+  background: #fff;
+  border: 1px solid #D5DBE5;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 1px 2px rgba(20, 33, 61, .06);
+}
+input {
+padding: 10px;
+width: 250px;
+border-radius: 6px;
+border: 1px solid #bbb;
+}
+button {
+padding: 10px 18px;
+border: none;
+background: #1d6ff2;
+color: white;
+border-radius: 6px;
+cursor: pointer;
+}
+button:hover { background: #1454b8; }
+
+#send {
+    float: right;
+}
+
+#inpatientFields {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px 24px;
+  margin-bottom: 24px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;   /* الـ label فوق الحقل */
+  gap: 4px;
+}
+
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5B6675;
+}
+
+.field input {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-sizing: border-box;
+  width: 60%;
+}
+
+.table-wrap {
+  border: 1px solid #D5DBE5;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin-bottom: 16px;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 640px;
+}
+ th {
+  background: #F3F6FB;
+  font-size: 12px;
+  font-weight: 600;
+  color: #5B6675;
+  text-align: left;
+  padding: 12px 16px;
+}
+ td {
+  font-size: 14px;
+  padding: 12px 16px;
+  border-top: 1px solid #D5DBE5;
+  vertical-align: middle;
+}
+
+.alerts {
+background: #fff3cd;
+border-left: 5px solid #f1c40f;
+padding: 12px;
+margin-top: 20px;
+border-radius: 6px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px 24px;
+  margin: 0 0 24px;
+}
+.info dt {
+  font-size: 12px;
+  font-weight: 600;
+  color: #5B6675;
+  margin-bottom: 4px;
+}
+.info dd {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+select {
+padding: 10px;
+border-radius: 6px;
+border: 1px solid #bbb;
+background: white;
+}
+
+.btn-outline {
+background: white;
+color: #1d6ff2;
+border: 1px solid #1d6ff2;
+}
+.btn-outline:hover { background: #eef3ff; }
+
+.delete-btn {
+background: white;
+color: #e74c3c;
+border: 1px solid #e74c3c;
+}
+.delete-btn:hover { background: #fdecea; }
+
+#medForm{
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px
+}
+#medForm input{
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-sizing: border-box;
+  width: 100%;
+}
+#saveMed{
+    width: 60%;
+}

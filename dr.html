@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor's Interface</title>
+    <link rel="stylesheet" href="dr.css">
+</head>
+<body>
+    <div class="page">
+    <header class="page-header">
+        <h1>Doctor's Interface</h1>
+      <button class="logout-btn" type="button" onclick="location.href='login.html'">Log out</button>
+    </header>
+    <main class="page-main">
+        <section class="card">
+            <div class="section-title">Medication & Orders</div>
+            <div class="search-row">
+                <input id="patient-id" type="text" placeholder="Search Patient ID...">
+                <button class="btn" type="button">Search</button>
+            </div>
+
+            <h3>Patient Information</h3>
+                   
+           <dl class="info-grid">
+            <div class="info">
+                <dt>Name:</dt>
+                <dd>Jone Doe</dd>
+            </div>
+            <div class="info">
+                <dt>ID:</dt>
+                <dd>12345</dd>
+            </div>
+            <div class="info">
+                <dt>Patient Type:</dt>
+                <dd>
+                    <select id="patientType">
+                        <option value="Outpatient">Outpatient</option>
+                        <option value="Inpatient">Inpatient</option>
+                    </select>
+                </dd>
+            </div>
+        </dl>
+
+           <div id="inpatientFields" style="display:none;">
+            <div class="field">
+                <label for="ward">Ward / Department:</label>
+                <input type="text" id="ward" placeholder="Ward / Department">
+            </div>
+            <div class="field">
+                <label for="room">Room Number:</label>
+                <input type="number" id="room" placeholder="Room Number">
+            </div>
+        </div>
+           
+            <p style="color:red;"><strong>Allergies:</strong> </p>
+
+            <div class="table-wrap">
+            <table>
+                <tr>
+                    <th>Medication</th>
+                    <th>Dose</th>
+                    <th>Frequency</th>
+                    <th>Notes</th>
+                    <th>Action</th>
+                </tr>
+                <tr>
+                    <td>Paracetamol</td>
+                    <td>500 mg</td>
+                    <td>q8h</td>
+                    <td>—</td>
+                    <td><button class="delete-btn">Delete</button></td>
+                </tr>
+                <tr>
+                    <td>Amoxicillin</td>
+                    <td>500 mg</td>
+                    <td>q12h</td>
+                    <td>Take with food</td>
+                    <td><button class="delete-btn">Delete</button></td>
+                </tr>
+            </table>
+            </div>
+
+            <br>
+            <button id="openFormBtn" class="btn-outline">Add Medication</button>
+            <div id="medFormContainer" style="display:none; margin-top:20px;">
+                <form id="medForm">
+                    <input list="medications" placeholder="Medication name" required>
+                    <datalist id="medications">
+                        <option value="Paracetamol">
+                        <option value="Ibuprofen">
+                        <option value="Aspirin">
+                        <option value="Amoxicillin">
+                        <option value="Metformin">
+                        <option value="Omeprazole">
+                        <option value="Vitamin D">
+                    </datalist>
+                    <input type="text" id="dose" placeholder="Dose" required>
+                    <input type="text" id="frequency" placeholder="Frequency" required>
+                    <input type="text" id="notes" placeholder="Notes" required>
+                    <button type="submit" id="saveMed">Save Medication</button>
+                </form><br>
+                 <button class="btn-outline">Check Interactions</button>
+                 <button id="send">Send to Pharmacy</button>
+        </section>
+     </main>
+</div>
+</body>
+<script>
+  const openBtn = document.getElementById("openFormBtn");
+  const formContainer = document.getElementById("medFormContainer");
+  const medForm = document.getElementById("medForm");
+  const medicationTable = document.querySelector("table");
+
+  const patientType = document.getElementById("patientType");
+  const inpatientFields = document.getElementById("inpatientFields");
+
+  patientType.addEventListener("change", function() {
+    if (patientType.value === "Inpatient") {
+      inpatientFields.style.display = "grid";
+    } else {
+      inpatientFields.style.display = "none";
+      document.getElementById("ward").value = "";   // clear old values
+      document.getElementById("room").value = "";
+    }
+  });
+
+  openBtn.addEventListener("click", function() {
+    formContainer.style.display = 
+      formContainer.style.display === "none" ? "block" : "none";
+  });
+
+  medForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+    
+    const medication = document.querySelector("input[list='medications']").value;
+    const dose = document.getElementById("dose").value;
+    const frequency = document.getElementById("frequency").value;
+    const notes = document.getElementById("notes").value;
+    
+    const newRow = medicationTable.insertRow(-1);
+    
+    const cell1 = newRow.insertCell(0);
+    const cell2 = newRow.insertCell(1);
+    const cell3 = newRow.insertCell(2);
+    const cell4 = newRow.insertCell(3);
+    const cell5 = newRow.insertCell(4);
+    
+    cell1.textContent = medication;
+    cell2.textContent = dose;
+    cell3.textContent = frequency;
+    cell4.textContent = notes;
+    
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+    deleteBtn.className = "delete-btn";
+    deleteBtn.addEventListener("click", function() {
+      medicationTable.deleteRow(newRow.rowIndex);
+    });
+    cell5.appendChild(deleteBtn);
+    
+    formContainer.style.display = "none";
+    medForm.reset();
+  });
+
+  document.querySelector("table").addEventListener("click", function(e) {
+    if (e.target.classList.contains("delete-btn")) {
+      e.target.closest("tr").remove();
+    }
+  });
+</script>
+
+
+</html>
