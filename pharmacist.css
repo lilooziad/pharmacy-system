@@ -1,7 +1,9 @@
+/* ---------- base ---------- */
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
+  font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 }
 
 .page {
@@ -33,6 +35,18 @@ body {
   font-size: 20px;
 }
 
+.header-end {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.dept-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.role {
+  font-size: 13px;
+}
 
 .logout-btn {
   min-height: 36px;
@@ -63,21 +77,30 @@ body {
 
 .card {
   width: 100%;
-  max-width: 1065px;
+  max-width: 1000px;
   background: #fff;
   border: 1px solid #D5DBE5;
   border-radius: 12px;
   padding: 32px;
   box-shadow: 0 1px 2px rgba(20, 33, 61, .06);
 }
-.section-title {
-font-size: 20px;
-margin: 20px 0 10px;
-font-weight: bold;
-color: #1d6ff2;
+.card h2 {
+  margin: 0;
+  font-size: 22px;
+}
+.card-sub {
+  margin: 2px 0 24px;
+  font-size: 13px;
+  color: #5B6675;
 }
 
 /* ---------- search ---------- */
+.field-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
 .search-row {
   display: flex;
   gap: 10px;
@@ -262,6 +285,7 @@ tbody td {
   .card-footer .btn { width: 100%; }
 }
 
+/* ---------- notifications ---------- */
 .notif { position: relative; }
 
 .notif-btn {
