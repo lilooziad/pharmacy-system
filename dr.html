@@ -19,7 +19,7 @@
             </div>
 
             <h3>Patient Information</h3>
-                   
+
            <dl class="info-grid">
             <div class="info">
                 <dt>Name:</dt>
@@ -50,7 +50,7 @@
                 <input type="number" id="room" placeholder="Room Number">
             </div>
         </div>
-           
+
             <p style="color:red;"><strong>Allergies:</strong> </p>
 
             <div class="table-wrap">
@@ -81,6 +81,7 @@
 
             <br>
             <button id="openFormBtn" class="btn-outline">Add Medication</button>
+
             <div id="medFormContainer" style="display:none; margin-top:20px;">
                 <form id="medForm">
                     <input list="medications" placeholder="Medication name" required>
@@ -97,13 +98,16 @@
                     <input type="text" id="frequency" placeholder="Frequency" required>
                     <input type="text" id="notes" placeholder="Notes" required>
                     <button type="submit" id="saveMed">Save Medication</button>
-                </form><br>
-                 <button class="btn-outline">Check Interactions</button>
-                 <button id="send">Send to Pharmacy</button>
+                </form>
+            </div>
+
+            <br>
+            <button class="btn-outline">Check Interactions</button>
+            <button id="send">Send to Pharmacy</button>
         </section>
      </main>
 </div>
-</body>
+
 <script>
   const openBtn = document.getElementById("openFormBtn");
   const formContainer = document.getElementById("medFormContainer");
@@ -124,31 +128,31 @@
   });
 
   openBtn.addEventListener("click", function() {
-    formContainer.style.display = 
+    formContainer.style.display =
       formContainer.style.display === "none" ? "block" : "none";
   });
 
   medForm.addEventListener("submit", function(e) {
     e.preventDefault();
-    
+
     const medication = document.querySelector("input[list='medications']").value;
     const dose = document.getElementById("dose").value;
     const frequency = document.getElementById("frequency").value;
     const notes = document.getElementById("notes").value;
-    
+
     const newRow = medicationTable.insertRow(-1);
-    
+
     const cell1 = newRow.insertCell(0);
     const cell2 = newRow.insertCell(1);
     const cell3 = newRow.insertCell(2);
     const cell4 = newRow.insertCell(3);
     const cell5 = newRow.insertCell(4);
-    
+
     cell1.textContent = medication;
     cell2.textContent = dose;
     cell3.textContent = frequency;
     cell4.textContent = notes;
-    
+
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "Delete";
     deleteBtn.className = "delete-btn";
@@ -156,7 +160,7 @@
       medicationTable.deleteRow(newRow.rowIndex);
     });
     cell5.appendChild(deleteBtn);
-    
+
     formContainer.style.display = "none";
     medForm.reset();
   });
@@ -166,7 +170,29 @@
       e.target.closest("tr").remove();
     }
   });
+
+  // ---------- Send to Pharmacy: saves a notification for the pharmacist page ----------
+  document.getElementById("send").addEventListener("click", function () {
+    const rows = [...medicationTable.rows].slice(1);   // skip the header row
+
+    if (rows.length === 0) {
+      alert("Add at least one medication first.");
+      return;
+    }
+
+    const meds = rows.map(r => r.cells[0].textContent + " " + r.cells[1].textContent).join(", ");
+    const patientName = document.querySelector(".info dd").textContent;
+
+    const list = JSON.parse(localStorage.getItem("notifications") || "[]");
+    list.unshift({
+      text: "New prescription from the doctor",
+      detail: patientName + ": " + meds,
+      read: false
+    });
+    localStorage.setItem("notifications", JSON.stringify(list));
+
+    alert("Prescription sent to pharmacy");
+  });
 </script>
-
-
+</body>
 </html>
