@@ -119,6 +119,19 @@
     </main>
 
   </div>
+<div class="notif">
+  <button class="notif-btn" id="bell" aria-label="Notifications">
+    🔔<span class="notif-count" id="count"></span>
+  </button>
+  <div class="notif-panel" id="panel" hidden>
+    <div class="notif-head">
+      <b>Notifications</b>
+      <button class="notif-link" id="markAll">Mark all as read</button>
+    </div>
+    <ul id="list"></ul>
+  </div>
+</div>
 
+<div class="toast" id="toast" hidden></div>
 </body>
 </html>
