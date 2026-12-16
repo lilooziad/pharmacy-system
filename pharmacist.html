@@ -13,8 +13,27 @@
 
     <header class="page-header">
       <h1>Pharmacy's Interface</h1>
-      <button class="logout-btn" type="button" onclick="location.href='login.html'">Log out</button>
+
+      <div class="header-end">
+        <!-- Notification button -->
+        <div class="notif">
+          <button class="notif-btn" id="bell" aria-label="Notifications">
+            🔔<span class="notif-count" id="count"></span>
+          </button>
+          <div class="notif-panel" id="panel" hidden>
+            <div class="notif-head">
+              <b>Notifications</b>
+              <button class="notif-link" id="markAll">Mark all as read</button>
+            </div>
+            <ul id="list"></ul>
+          </div>
+        </div>
+
+        <button class="logout-btn" type="button" onclick="location.href='login.html'">Log out</button>
+      </div>
     </header>
+
+    <div class="toast" id="toast" hidden></div>
 
     <main class="page-main">
       <section class="card">
@@ -119,28 +138,15 @@
     </main>
 
   </div>
-<div class="notif">
-  <button class="notif-btn" id="bell" aria-label="Notifications">
-    🔔<span class="notif-count" id="count"></span>
-  </button>
-  <div class="notif-panel" id="panel" hidden>
-    <div class="notif-head">
-      <b>Notifications</b>
-      <button class="notif-link" id="markAll">Mark all as read</button>
-    </div>
-    <ul id="list"></ul>
-  </div>
-</div>
-
-<div class="toast" id="toast" hidden></div>
 
   <script>
-const notifications = [
-  { text: "Dr. Mona Adel sent a prescription", detail: "Ahmed Hassan, Amoxicillin 500 mg", read: false },
-  { text: "Dr. Karim Samir sent a prescription", detail: "Sara Ali, Metformin 850 mg", read: true }
-];
+let notifications = JSON.parse(localStorage.getItem("notifications") || "[]");
 
 const $ = id => document.getElementById(id);
+
+function save() {
+  localStorage.setItem("notifications", JSON.stringify(notifications));
+}
 
 function render() {
   $("count").textContent = notifications.filter(n => !n.read).length || "";
@@ -149,29 +155,39 @@ function render() {
   ).join("");
 }
 
+function showToast(text) {
+  $("toast").textContent = text;
+  $("toast").hidden = false;
+  setTimeout(() => $("toast").hidden = true, 6000);
+}
+
 $("bell").onclick = e => { e.stopPropagation(); $("panel").hidden = !$("panel").hidden; };
 document.onclick = e => { if (!e.target.closest(".notif")) $("panel").hidden = true; };
 
 $("list").onclick = e => {
   const li = e.target.closest("li");
   if (li) notifications[li.dataset.i].read = true;
+  save();
   render();
 };
 
-$("markAll").onclick = () => { notifications.forEach(n => n.read = true); render(); };
+$("markAll").onclick = () => { notifications.forEach(n => n.read = true); save(); render(); };
 
 $("toast").onclick = () => { $("toast").hidden = true; $("panel").hidden = false; };
 
-// Call this when a doctor sends a new prescription
-function addNotification(text, detail) {
-  notifications.unshift({ text, detail, read: false });
+// Runs when the doctor page sends a prescription (from another tab)
+window.addEventListener("storage", e => {
+  if (e.key !== "notifications") return;
+  notifications = JSON.parse(e.newValue || "[]");
   render();
-  $("toast").textContent = text;
-  $("toast").hidden = false;
-  setTimeout(() => $("toast").hidden = true, 4000);
-}
+  showToast(notifications[0].text);
+});
 
 render();
-</script>
+
+// Show the pop-up if there are unread prescriptions when the page opens
+const unread = notifications.filter(n => !n.read).length;
+if (unread) showToast("You have " + unread + " unread prescription notification(s)");
+  </script>
 </body>
 </html>
