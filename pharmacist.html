@@ -133,5 +133,45 @@
 </div>
 
 <div class="toast" id="toast" hidden></div>
+
+  <script>
+const notifications = [
+  { text: "Dr. Mona Adel sent a prescription", detail: "Ahmed Hassan, Amoxicillin 500 mg", read: false },
+  { text: "Dr. Karim Samir sent a prescription", detail: "Sara Ali, Metformin 850 mg", read: true }
+];
+
+const $ = id => document.getElementById(id);
+
+function render() {
+  $("count").textContent = notifications.filter(n => !n.read).length || "";
+  $("list").innerHTML = notifications.map((n, i) =>
+    `<li class="${n.read ? "" : "unread"}" data-i="${i}">${n.text}<small>${n.detail}</small></li>`
+  ).join("");
+}
+
+$("bell").onclick = e => { e.stopPropagation(); $("panel").hidden = !$("panel").hidden; };
+document.onclick = e => { if (!e.target.closest(".notif")) $("panel").hidden = true; };
+
+$("list").onclick = e => {
+  const li = e.target.closest("li");
+  if (li) notifications[li.dataset.i].read = true;
+  render();
+};
+
+$("markAll").onclick = () => { notifications.forEach(n => n.read = true); render(); };
+
+$("toast").onclick = () => { $("toast").hidden = true; $("panel").hidden = false; };
+
+// Call this when a doctor sends a new prescription
+function addNotification(text, detail) {
+  notifications.unshift({ text, detail, read: false });
+  render();
+  $("toast").textContent = text;
+  $("toast").hidden = false;
+  setTimeout(() => $("toast").hidden = true, 4000);
+}
+
+render();
+</script>
 </body>
 </html>
